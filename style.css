@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap');
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --card-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    --radius: 15px;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background: var(--primary-gradient);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* การ์ดลอยมีเงา */
+.card {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    background-color: rgba(255, 255, 255, 0.95); /* ขาวโปร่งแสงนิดๆ */
+    backdrop-filter: blur(10px);
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 2px solid #f0f0f0;
+    font-weight: 600;
+}
+
+/* ปุ่มกดตัวเลือกให้สวยงาม (ซ่อน Radio เดิมแล้วแต่ง Label แทน) */
+.option-label {
+    display: block;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #fff;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 400;
+}
+
+.option-label:hover {
+    background: #f8f9fa;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+}
+
+/* เมื่อเลือกคำตอบ */
+.form-check-input:checked + .option-label {
+    border-color: #667eea;
+    background-color: #eef2ff;
+    color: #5a4bce;
+    font-weight: 600;
+}
+
+/* ซ่อนจุดวงกลม Radio เดิม */
+.form-check-input {
+    display: none;
+}
+
+/* สถานะเฉลย */
+.correct-answer-style {
+    background-color: #d1e7dd !important;
+    border-color: #198754 !important;
+    color: #0f5132 !important;
+    position: relative;
+}
+.correct-answer-style::after {
+    content: " ✅ ถูกต้อง";
+    float: right;
+    font-weight: bold;
+}
+
+.wrong-answer-style {
+    background-color: #f8d7da !important;
+    border-color: #dc3545 !important;
+    color: #842029 !important;
+    position: relative;
+}
+.wrong-answer-style::after {
+    content: " ❌ ผิด";
+    float: right;
+    font-weight: bold;
+}
+
+.solution-highlight {
+    background-color: #fff3cd !important;
+    border-color: #ffc107 !important;
+    color: #664d03 !important;
+    position: relative;
+}
+.solution-highlight::after {
+    content: " 👈 คำตอบที่ถูก";
+    float: right;
+    font-weight: bold;
+}
+
+/* Navbar */
+.game-navbar {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
